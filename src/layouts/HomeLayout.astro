@@ -1,21 +1,18 @@
 ---
-import { fromHtml } from 'hast-util-from-html';
-import { toText } from 'hast-util-to-text';
 import AppShell from './AppShell.astro';
 import AlbumHeader from '../components/AlbumHeader.astro';
 
 interface Props {
   title: string;
+  pageTitle: string;
+  description: string;
 }
 
-const { title } = Astro.props;
-const intro = fromHtml(await Astro.slots.render('intro'), { fragment: true });
-const definition = intro.children.find((child) => child.type === 'element' && child.tagName === 'dl');
-const description = toText(definition ?? intro).replace(/\s+/g, ' ').trim() || undefined;
+const { title, pageTitle, description } = Astro.props;
 ---
 
 <AppShell
-  title={`${title} — Kevin Pei`}
+  title={pageTitle}
   description={description}
   image="/skiing-last-frame.jpg"
   showNowPlaying={false}
@@ -130,6 +127,10 @@ const description = toText(definition ?? intro).replace(/\s+/g, ' ').trim() || u
   }
 
   @media (max-width: 480px) {
+    .home-content {
+      --home-intro-gap: var(--space-4);
+    }
+
     .home-entry :global(.definition-heading) {
       justify-content: center;
     }

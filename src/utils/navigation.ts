@@ -1,7 +1,13 @@
 import type { NavLink } from '../types';
 
+export const resumeLink: NavLink = {
+  href: '/kevin-pei-resume-2026-09-28.pdf',
+  label: 'Resume',
+  icon: 'read-cv-logo',
+};
+
 export const primaryLinks: NavLink[] = [
-  { href: '/kevin-pei-resume-2026-09-28.pdf', label: 'Resume', icon: 'read-cv-logo' },
+  resumeLink,
   { href: 'mailto:hello@kevinpei.com', label: 'Email', icon: 'paper-plane-tilt' },
   { href: 'https://github.com/kpsuperplane', label: 'GitHub', icon: 'github-logo' },
   { href: 'https://linkedin.com/in/kpsuperplane', label: 'LinkedIn', icon: 'linkedin-logo' },
