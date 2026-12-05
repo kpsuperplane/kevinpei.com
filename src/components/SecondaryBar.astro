@@ -62,7 +62,6 @@ const { hasNowPlaying = false } = Astro.props;
     const socialView = document.getElementById('secondary-social-view') as HTMLElement | null;
     if (!bar || !btnSocial || !nowPlayingView || !socialView) return;
 
-    const hasNowPlaying = bar.classList.contains('has-nowplaying');
     let usingKeyboard = false;
 
     document.addEventListener('keydown', () => { usingKeyboard = true; }, { capture: true, signal });
@@ -75,8 +74,9 @@ const { hasNowPlaying = false } = Astro.props;
 
       socialView.inert = !open;
       socialView.setAttribute('aria-hidden', String(!open));
-      nowPlayingView.inert = open || !hasNowPlaying;
-      nowPlayingView.setAttribute('aria-hidden', String(open || !hasNowPlaying));
+      const hideNowPlaying = open || !bar.classList.contains('has-nowplaying');
+      nowPlayingView.inert = hideNowPlaying;
+      nowPlayingView.setAttribute('aria-hidden', String(hideNowPlaying));
 
       if (open && usingKeyboard) {
         socialView.querySelector<HTMLElement>('.secondary-social-link')?.focus();
@@ -84,6 +84,15 @@ const { hasNowPlaying = false } = Astro.props;
         btnSocial.focus();
       }
     };
+
+    bar.addEventListener('nowplaying:show', () => {
+      if (!bar.classList.contains('has-nowplaying')) {
+        bar.classList.add('has-nowplaying', 'nowplaying-revealed');
+        bar.dataset.pageStage = 'bar';
+        document.body.dataset.nowplaying = 'true';
+      }
+      setSocialOpen(false);
+    }, { signal });
 
     btnSocial.addEventListener('click', () => {
       setSocialOpen(!bar.classList.contains('social-open'));
@@ -143,7 +152,8 @@ const { hasNowPlaying = false } = Astro.props;
     z-index: var(--z-nowplaying);
   }
 
-  .secondary-bar:not(.has-nowplaying) {
+  .secondary-bar:not(.has-nowplaying),
+  .secondary-bar:not(.has-nowplaying) .secondary-nowplaying-view {
     display: none;
   }
 
@@ -154,6 +164,19 @@ const { hasNowPlaying = false } = Astro.props;
 
   .secondary-social-view {
     display: none;
+  }
+
+  @media (min-width: 481px) and (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-page-motion='leaving'])) .secondary-bar.nowplaying-revealed {
+      animation: nowplaying-in 260ms var(--ease-critical-spring);
+    }
+
+    @keyframes nowplaying-in {
+      from {
+        opacity: 0;
+        translate: 0 var(--space-3);
+      }
+    }
   }
 
   @media (min-width: 481px) and (max-width: 768px) {

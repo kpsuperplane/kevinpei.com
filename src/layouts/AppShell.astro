@@ -19,6 +19,7 @@ interface Props {
   publishedDate?: Date;
   playing?: boolean;
   showNowPlaying?: boolean;
+  deferNowPlaying?: boolean;
   nowPlayingTitle?: string;
   firstHref?: string;
   readTime?: number;
@@ -35,6 +36,7 @@ const {
   publishedDate,
   playing = false,
   showNowPlaying = true,
+  deferNowPlaying = false,
   nowPlayingTitle,
   firstHref,
   readTime,
@@ -43,6 +45,7 @@ const {
   flushTop = false,
 } = Astro.props;
 
+const nowPlayingVisible = showNowPlaying && !deferNowPlaying;
 const currentPath = Astro.url.pathname;
 const canonicalUrl = absoluteUrl(currentPath);
 const fallbackImagePath = `/og${currentPath.replace(/\/$/, '')}.png`;
@@ -122,7 +125,7 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
   </head>
   <body
     data-playing={playing ? 'true' : undefined}
-    data-nowplaying={showNowPlaying ? 'true' : undefined}
+    data-nowplaying={nowPlayingVisible ? 'true' : undefined}
     data-readtime={readTime != null ? String(readTime) : undefined}
     data-flush-top={flushTop ? 'true' : undefined}
   >
@@ -134,7 +137,7 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
       </main>
     </div>
     <div class="bottom-edge-fill" aria-hidden="true"></div>
-    <SecondaryBar hasNowPlaying={showNowPlaying}>
+    <SecondaryBar hasNowPlaying={nowPlayingVisible}>
       {showNowPlaying && (
         <NowPlaying
           title={nowPlayingTitle}

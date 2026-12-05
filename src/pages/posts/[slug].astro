@@ -44,6 +44,7 @@ const duration = timingData?.duration ? timingData.duration / 60 : readTime;
   type="article"
   publishedDate={post.data.date}
   playing={true}
+  deferNowPlaying
   nowPlayingTitle={post.data.title}
   readTime={duration}
   audioSrc={audioSrc}
@@ -55,5 +56,6 @@ const duration = timingData?.duration ? timingData.duration / 60 : readTime;
     description={post.data.description}
     date={post.data.date}
     readTime={duration}
+    listen
   />
 </AppShell>

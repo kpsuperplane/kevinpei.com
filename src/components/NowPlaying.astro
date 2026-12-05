@@ -833,10 +833,23 @@ const { title, active = false, firstHref, audioSrc, timingSrc } = Astro.props;
     }
   }
 
-  // ── Wire up ──────────────────────────────────────────────────────────────────
-  if (isPostPage) {
-    if (!footer || !scrubber) return;
+  function togglePlayback(footer: HTMLElement, scrubber: HTMLInputElement): void {
+    const playing = hasAudio && audio ? !audio.paused : document.body.classList.contains('playing');
+    if (playing) {
+      pausePlay();
+      return;
+    }
 
+    if (Number(scrubber.value) >= 100) {
+      scrubber.value = '0';
+      footer.style.setProperty('--progress', '0');
+      window.scrollTo(0, 0);
+      clearLyrics();
+    }
+    startPlay();
+  }
+
+  function setupPlayback(footer: HTMLElement, scrubber: HTMLInputElement): void {
     readTime     = parseFloat(document.body.dataset.readtime ?? '5');
     totalSeconds = Math.round(readTime * 60);
 
@@ -941,19 +954,25 @@ const { title, active = false, firstHref, audioSrc, timingSrc } = Astro.props;
       }, 300);
     }, { passive: true, signal });
 
-    btnPlay?.addEventListener('click', () => {
-      if (document.body.classList.contains('playing')) {
-        pausePlay();
-      } else {
-        if (scrubber && Number(scrubber.value) >= 100) {
-          scrubber.value = '0';
-          footer.style.setProperty('--progress', '0');
-          window.scrollTo(0, 0);
-          clearLyrics();
-        }
-        startPlay();
+    btnPlay?.addEventListener('click', () => togglePlayback(footer, scrubber), { signal });
+  }
+
+  if (isPostPage && footer && scrubber) {
+    const listenButton = document.querySelector<HTMLButtonElement>('[data-listen]');
+    if (!listenButton) {
+      setupPlayback(footer, scrubber);
+      return;
+    }
+
+    let initialized = false;
+    listenButton.addEventListener('click', () => {
+      if (!initialized) {
+        setupPlayback(footer, scrubber);
+        initialized = true;
       }
-    });
+      footer.dispatchEvent(new Event('nowplaying:show', { bubbles: true }));
+      togglePlayback(footer, scrubber);
+    }, { signal });
   }
   }
 

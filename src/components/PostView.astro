@@ -7,8 +7,10 @@ interface Props {
   description?: string;
   date?: Date;
   readTime?: number;
+  listen?: boolean;
 }
-const { Content, title, description, date, readTime } = Astro.props;
+const { Content, title, description, date, readTime, listen } = Astro.props;
+const hasHeader = title || description || date || readTime || listen;
 
 const formattedDate = date?.toLocaleDateString('en-US', {
   month: 'long',
@@ -16,33 +18,41 @@ const formattedDate = date?.toLocaleDateString('en-US', {
   year: 'numeric',
   timeZone: 'UTC',
 });
+const hasSubtitle = Boolean(description || formattedDate);
 ---
 
 <article class="post-view">
-  {(title || description || date || readTime) && (
+  {hasHeader && (
     <header class="post-header">
       {title && <h1 class="post-title" data-page-stage="lead">{title}</h1>}
-      {description && (
-        <p class="post-description" data-page-stage="details">
+      {(hasSubtitle || listen) && (
+        <p class:list={[description ? 'post-description' : 'post-date']} data-page-stage="details">
           {description}
           {date && formattedDate && (
             <>
-              <span class="post-meta-separator" aria-hidden="true"> · </span>
+              {description && <span class="post-meta-separator" aria-hidden="true"> · </span>}
               <time datetime={date.toISOString()}>{formattedDate}</time>
             </>
           )}
+          {listen && (
+            <button type="button" class:list={['post-listen-button', { 'post-listen-inline': hasSubtitle }]} data-listen>
+              <span class="listen-play">
+                <i class="ph-fill ph-play" aria-hidden="true"></i>
+                Listen
+              </span>
+              <span class="listen-pause">
+                <i class="ph-fill ph-pause" aria-hidden="true"></i>
+                Pause
+              </span>
+            </button>
+          )}
         </p>
-      )}
-      {!description && date && formattedDate && (
-        <time class="post-date" datetime={date.toISOString()} data-page-stage="details">
-          {formattedDate}
-        </time>
       )}
     </header>
   )}
 
   <div data-page-stage="body">
-    {(title || description || date || readTime) && <hr class="post-header-rule" />}
+    {hasHeader && <hr class="post-header-rule" />}
 
     <Prose class="post-body">
       <Content />
@@ -184,10 +194,68 @@ const formattedDate = date?.toLocaleDateString('en-US', {
   }
 
   .post-date {
-    display: block;
     color: var(--color-text-muted);
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
+  }
+
+  .post-header time {
+    white-space: nowrap;
+  }
+
+  .post-listen-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--space-8);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    corner-shape: round;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1;
+    vertical-align: baseline;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .post-listen-inline {
+    margin-inline-start: var(--space-2);
+  }
+
+  .post-listen-button::before {
+    content: '';
+    position: absolute;
+    inset: calc((var(--space-8) - var(--control-size-md)) / 2) 0;
+  }
+
+  .post-listen-button:hover {
+    background: var(--color-surface-hover);
+  }
+
+  .post-listen-button:active {
+    background: var(--color-surface-selected);
+  }
+
+  .post-listen-button:focus-visible {
+    border-radius: var(--radius-pill);
+  }
+
+  .listen-play,
+  .listen-pause {
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .listen-play,
+  :global(body.playing) .listen-pause {
+    display: flex;
+  }
+
+  .listen-pause,
+  :global(body.playing) .listen-play {
+    display: none;
   }
 
   .post-body :global(.post-overflow) {
