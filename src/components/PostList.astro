@@ -1,0 +1,94 @@
+---
+import { getPostsReverseChronological } from '../utils/posts';
+
+const posts = await getPostsReverseChronological();
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<section class="post-list-wrap" aria-labelledby="writing-title" data-page-stage="details">
+  <h2 class="post-list-heading" id="writing-title">Writing</h2>
+  <ul class="post-list" role="list" data-hover-group>
+    {posts.map(({ id, data: { title, date, description } }) => (
+      <li>
+        <a class="post-link" href={`/posts/${id}`} data-hover-item data-page-link>
+          <span class="post-heading">
+            <span class="post-title">{title}</span>
+            <time datetime={date.toISOString().slice(0, 10)}>{dateFormat.format(date)}</time>
+          </span>
+          {description && <span class="post-summary">{description}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .post-list-wrap {
+    background: var(--color-feature-surface);
+    padding-block: var(--home-intro-gap) var(--space-6);
+  }
+
+  .post-list-heading {
+    margin-block: var(--space-1) var(--space-3);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-heading);
+  }
+
+  .post-list {
+    --hover-highlight-color: var(--color-feature-hover);
+    --hover-highlight-radius: 16px;
+    margin-inline: calc(-1 * var(--list-gutter));
+  }
+
+  .post-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0-5);
+    padding: var(--space-3) var(--list-gutter);
+    border-radius: var(--hover-highlight-radius);
+    font-size: var(--text-base);
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .post-link:hover {
+    background: var(--item-hover-background, var(--color-feature-hover));
+  }
+
+  .post-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: baseline;
+    column-gap: var(--space-2-5);
+  }
+
+  .post-title {
+    color: var(--color-feature-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  time,
+  .post-summary {
+    color: var(--color-feature-text-muted);
+  }
+
+  time {
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  .post-summary {
+    text-wrap: pretty;
+  }
+
+  @supports (corner-shape: squircle) {
+    .post-list {
+      --hover-highlight-radius: var(--radius-lg);
+    }
+  }
+</style>

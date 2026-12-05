@@ -3,7 +3,7 @@
 transcribe.py — Generate faster-whisper JSON with word timestamps.
 
 Usage:
-  python scripts/transcribe.py src/content/about.m4a
+  python scripts/transcribe.py src/content/posts/hello-world.m4a
 """
 
 import argparse

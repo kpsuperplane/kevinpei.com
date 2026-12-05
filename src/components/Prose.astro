@@ -1,0 +1,239 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...attrs } = Astro.props;
+---
+
+<div class:list={['prose-text', className]} {...attrs}>
+  <slot />
+</div>
+
+<style>
+  .prose-text {
+    min-width: 0;
+    max-width: 100%;
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text);
+  }
+
+  .prose-text > :global(h2) {
+    font-size: var(--text-2xl);
+    color: var(--color-text);
+    margin: var(--space-8) 0 var(--space-3);
+  }
+
+  .prose-text > :global(h3) {
+    font-size: var(--text-xl);
+    color: var(--color-text);
+    margin: var(--space-6) 0 var(--space-2-5);
+  }
+
+  .prose-text > :global(p) {
+    margin-block-end: var(--space-5);
+    text-wrap: var(--text-wrap-prose);
+  }
+
+  .prose-text :global(strong) {
+    font-weight: 600;
+  }
+
+  .prose-text :global(a) {
+    position: relative;
+    color: var(--color-link);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .prose-text :global(a::after) {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.12em;
+    height: 2px;
+    background: var(--color-link-underline);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .prose-text :global(a:hover),
+  .prose-text :global(a:focus-visible) {
+    color: var(--color-text);
+  }
+
+  .prose-text :global(a:hover::after),
+  .prose-text :global(a:focus-visible::after) {
+    background: var(--color-accent);
+  }
+
+  .prose-text > :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: var(--space-6) 0;
+    border-radius: var(--radius-s);
+  }
+
+  .prose-text :global(code) {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    background: var(--color-surface-selected);
+    padding: 2px 5px;
+    border-radius: var(--radius-s);
+  }
+
+  .prose-text > :global(pre),
+  .prose-text :global(.post-overflow-pre > pre) {
+    background: var(--color-code-surface) !important;
+    border: var(--border-width) solid var(--color-code-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    overflow-x: auto;
+    margin-block-end: var(--space-5);
+  }
+
+  .prose-text :global(.post-overflow-pre > pre) {
+    margin-block-end: 0;
+  }
+
+  .prose-text :global(pre code) {
+    background: none;
+    padding: 0;
+    font-weight: 500;
+  }
+
+  .prose-text > :global(table),
+  .prose-text :global(.post-overflow-table > table) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: var(--space-6) 0;
+    line-height: var(--leading-normal);
+    scrollbar-width: thin;
+  }
+
+  .prose-text :global(.post-overflow-table > table) {
+    margin: 0;
+  }
+
+  .prose-text :global(th),
+  .prose-text :global(td) {
+    min-width: 120px;
+    padding: var(--space-2-5) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose-text :global(th) {
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .prose-text :global(td) {
+    color: var(--color-text-muted);
+  }
+
+  .prose-text :global(tbody tr:nth-child(even) td) {
+    background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+  }
+
+  .prose-text :global(td > :last-child),
+  .prose-text :global(th > :last-child) {
+    margin-block-end: 0;
+  }
+
+  .prose-text :global(table a) {
+    white-space: normal;
+  }
+
+  .prose-text > :global(blockquote) {
+    border-left: 3px solid var(--color-accent);
+    padding-inline-start: var(--space-4);
+    margin: var(--space-6) 0;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .prose-text > :global(.markdown-alert) {
+    --alert-color: var(--color-accent-text);
+    border-left: 0;
+    color: var(--color-text);
+    font-style: normal;
+    line-height: var(--leading-normal);
+    margin: var(--space-5) 0;
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    position: relative;
+  }
+
+  .prose-text > :global(.markdown-alert::before) {
+    background: var(--alert-color);
+    border-radius: var(--radius-pill);
+    content: "";
+    inset-block: 0;
+    inset-inline-start: 0;
+    position: absolute;
+    width: 4px;
+  }
+
+  .prose-text > :global(.markdown-alert-note) {
+    --alert-color: var(--color-alert-note);
+  }
+
+  .prose-text > :global(.markdown-alert-tip) {
+    --alert-color: var(--color-alert-tip);
+  }
+
+  .prose-text > :global(.markdown-alert-important) {
+    --alert-color: var(--color-alert-important);
+  }
+
+  .prose-text > :global(.markdown-alert-warning) {
+    --alert-color: var(--color-alert-warning);
+  }
+
+  .prose-text > :global(.markdown-alert-caution) {
+    --alert-color: var(--color-alert-caution);
+  }
+
+  .prose-text > :global(.markdown-alert > :last-child) {
+    margin-block-end: 0;
+  }
+
+  .prose-text :global(.markdown-alert-title) {
+    color: var(--alert-color);
+    display: inline;
+    font-weight: 700;
+    line-height: inherit;
+    margin: 0 var(--space-1-5) 0 0;
+  }
+
+  .prose-text :global(.markdown-alert-title + p) {
+    display: inline;
+    font-weight: 500;
+  }
+
+  .prose-text > :global(ul),
+  .prose-text > :global(ol) {
+    padding-inline-start: var(--space-6);
+    margin-block-end: var(--space-5);
+    list-style: revert;
+  }
+
+  .prose-text :global(li) {
+    margin-block-end: var(--space-1-5);
+  }
+
+  .prose-text > :global(hr) {
+    border: none;
+    border-top: var(--border-width) solid var(--color-border);
+    margin: var(--space-8) 0;
+  }
+</style>

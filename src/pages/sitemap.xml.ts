@@ -6,7 +6,6 @@ export const GET: APIRoute = async () => {
   const posts = await getSortedPosts();
   const urls: Array<{ loc: string; lastmod?: Date }> = [
     { loc: absoluteUrl('/') },
-    { loc: absoluteUrl('/about') },
     ...posts.map(post => ({
       loc: absoluteUrl(`/posts/${post.id}`),
       lastmod: post.data.date,

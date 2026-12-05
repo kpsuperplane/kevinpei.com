@@ -1,0 +1,32 @@
+import { Fragment } from 'astro/jsx-runtime';
+import PostList from '../components/PostList.astro';
+import HomeLayout from '../layouts/HomeLayout.astro';
+
+<HomeLayout title="Hey, I’m Kevin">
+  <Fragment slot="intro">
+    <div class="definition-heading">
+      <span class="definition-pronunciation">[ˈkɛvɪn]</span>
+      <i class="definition-kind">proper noun</i>
+    </div>
+    <dl class="home-definition">
+      <div>
+        <dt>Online</dt>{' '}
+        <dd>Human-Computer Investigator crafting delightful user experiences</dd>
+      </div>
+      <div>
+        <dt>IRL</dt>{' '}
+        <dd><span class="definition-phrase"><span class="definition-emoji">🏔️</span> Mountain</span> explorer and aviation nerd based in <span class="definition-phrase"><span class="definition-emoji">🗽</span> Brooklyn, NY</span></dd>
+      </div>
+      <div>
+        <dt>Currently</dt>{' '}
+        <dd>Wearable Design System at Meta</dd>
+      </div>
+      <div>
+        <dt>Previously</dt>{' '}
+        <dd>All things digital at Hack the North. Computer Science (HCI) at UWaterloo</dd>
+      </div>
+    </dl>
+  </Fragment>
+
+  <PostList />
+</HomeLayout>

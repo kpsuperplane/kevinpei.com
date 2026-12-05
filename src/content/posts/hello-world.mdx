@@ -1,6 +1,8 @@
 ---
-title: About Me
+title: Hello World
 description: "Kevin explores past, present, and future in his debut title track"
+llmsDescription: Kevin's background in engineering, his work on display glasses, and his interests outside work.
+date: 2026-05-17
 image:
   src: /cover.png
   alt: Kevin Pei
@@ -9,8 +11,8 @@ image:
 ---
 
 import { Image } from 'astro:assets';
-import LifeWeeksWidget from '../components/LifeWeeksWidget.astro';
-import WorkImage from '../components/WorkImage.astro';
+import LifeWeeksWidget from '../../components/LifeWeeksWidget.astro';
+import WorkImage from '../../components/WorkImage.astro';
 import skis from './skis.png';
 
 
@@ -23,8 +25,7 @@ In the 10 years since, I’ve organized [Canada’s biggest hackathon](https://h
 <Image
   src={skis}
   alt="Six pairs of skis leaning against a wall"
-  class="about-skis"
-  style="max-width: 500px; margin-inline: auto;"
+  style="max-width: 500px; margin-inline: auto; border-radius: 0; border-bottom: var(--border-width) solid color-mix(in srgb, var(--color-border) 55%, transparent);"
 />
 
 But somewhere in there I also burned out. I got lost in the corporate grind, felt increasingly [ disillusioned](https://layoffs.fyi/) with the tech industry, and wondered one too many times, “what am I doing with my life?”

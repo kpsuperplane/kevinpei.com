@@ -238,7 +238,6 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
     --color-text-muted:      #5a5a5a;
     --color-accent:          #1db954;
     --color-accent-text:     #147a37;
-    --color-on-strong:       #ffffff;
     --color-overlay:         rgb(0 0 0 / 20%);
 
     /* Content colors */
@@ -259,22 +258,22 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
     --color-feature-text-muted:  rgb(23 36 45 / 65%);
     --color-feature-border:      rgb(23 36 45 / 14%);
     --color-feature-hover:       rgb(23 36 45 / 7%);
-    --color-feature-selected:    rgb(23 36 45 / 9%);
 
     /* Typography */
     --font-sans: 'Source Sans 3 Variable', 'Source Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-heading: 'Geist Serif', 'Geist Serif Fallback', Georgia, serif;
     --font-mono: 'SFMono-Regular', Consolas, monospace;
 
-    --text-base: 14px;
-    --text-md:   14.5px;
-    --text-lg:   16.5px;
-    --text-xl:   18.5px;
-    --text-2xl:  23px;
-    --text-3xl:  29px;
-    --text-4xl:  33px;
-    --text-5xl:  37.5px;
-    --text-7xl:  56px;
+    /* Golden ratio (1.618): half steps for headings, quarter steps near the 1rem base. */
+    --text-xs:   0.7862rem;
+    --text-sm:   0.8867rem;
+    --text-base: 1rem;
+    --text-lg:   1.1278rem;
+    --text-xl:   1.272rem;
+    --text-2xl:  1.618rem;
+    --text-3xl:  2.0582rem;
+    --text-4xl:  2.618rem;
+    --text-5xl:  3.3302rem;
 
     --leading-display: 1.01;
     --leading-tight:   1.1;
@@ -318,8 +317,6 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
     --shadow-mobile-dock:
       0 0px var(--mobile-dock-bottom) rgb(0 0 0 / 7%),
       0 1px 2px rgb(0 0 0 / 4%);
-    --shadow-feature-action:       0 10px 28px rgb(0 0 0 / 18%);
-    --shadow-feature-action-hover: 0 14px 34px rgb(0 0 0 / 22%);
     --shadow-feature-text:         0 1px 20px rgb(255 255 255 / 72%);
     --shadow-feature-card:
       0 1px 2px rgb(23 36 45 / 4%),
@@ -353,10 +350,6 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
     /* Z-index scale */
     --z-nowplaying: 100;
     --z-mobile-nav: 105;
-
-    /* Track grid */
-    --grid-cols-track:        24px 1fr 60px;
-    --grid-cols-track-mobile: 32px 1fr 50px;
   }
 
   @supports (animation-timing-function: linear(0, 1)) {
@@ -403,7 +396,7 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
     background: var(--color-canvas);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-size: var(--text-md);
+    font-size: var(--text-base);
     overscroll-behavior: none;
   }
 
@@ -506,7 +499,7 @@ const imageUrl = absoluteUrl(image ?? fallbackImagePath);
     color: var(--color-canvas);
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-s);
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     font-weight: 700;
     z-index: 1000;
     transition: top var(--duration-base) var(--ease-standard);

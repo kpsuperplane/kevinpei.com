@@ -1,0 +1,138 @@
+---
+import { fromHtml } from 'hast-util-from-html';
+import { toText } from 'hast-util-to-text';
+import AppShell from './AppShell.astro';
+import AlbumHeader from '../components/AlbumHeader.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const intro = fromHtml(await Astro.slots.render('intro'), { fragment: true });
+const definition = intro.children.find((child) => child.type === 'element' && child.tagName === 'dl');
+const description = toText(definition ?? intro).replace(/\s+/g, ' ').trim() || undefined;
+---
+
+<AppShell
+  title={`${title} — Kevin Pei`}
+  description={description}
+  image="/skiing-last-frame.jpg"
+  showNowPlaying={false}
+  flushTop
+>
+  <div class="home-content">
+    <AlbumHeader title={title}>
+      <div class="home-entry">
+        <slot name="intro" />
+      </div>
+    </AlbumHeader>
+    <slot />
+  </div>
+</AppShell>
+
+<style>
+  .home-content {
+    --home-intro-gap: var(--space-6);
+    --home-content-inset: 0px;
+    padding-inline: var(--home-content-inset);
+  }
+
+  .home-entry {
+    inline-size: 100%;
+    text-align: start;
+  }
+
+  .home-entry :global(.definition-heading) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    margin-block-end: var(--space-2);
+  }
+
+  .home-entry :global(.definition-pronunciation),
+  .home-entry :global(.definition-kind) {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .home-entry :global(.definition-kind) {
+    font-variant: small-caps;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .home-entry :global(.home-definition) {
+    counter-reset: definition-sense;
+  }
+
+  .home-entry :global(.home-definition > div) {
+    --definition-indent: var(--space-6);
+    counter-increment: definition-sense;
+    padding-block: var(--space-2-5);
+    padding-inline-start: var(--definition-indent);
+    text-indent: calc(-1 * var(--definition-indent));
+    text-wrap: wrap;
+    overflow-wrap: break-word;
+  }
+
+  .home-entry :global(.home-definition > div + div) {
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+
+  .home-entry :global(.home-definition > div:last-child) {
+    padding-block-end: 0;
+  }
+
+  .home-entry :global(.home-definition dt),
+  .home-entry :global(.home-definition dd) {
+    display: inline;
+  }
+
+  .home-entry :global(.home-definition dt) {
+    font-family: var(--font-heading);
+    font-style: italic;
+    margin-inline-end: var(--space-1);
+  }
+
+  .home-entry :global(.home-definition dt::before) {
+    content: counter(definition-sense) '.';
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-style: normal;
+    margin-inline-end: var(--space-1-5);
+  }
+
+  .home-entry :global(.definition-phrase) {
+    display: inline-block;
+    text-indent: 0;
+    white-space: nowrap;
+  }
+
+  .home-entry :global(.definition-emoji) {
+    font-size: 1.25em;
+    line-height: 1;
+  }
+
+  .home-entry :global(.definition-middot) {
+    font-size: 2em;
+    line-height: 0;
+    vertical-align: -0.13em;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 768px) {
+    .home-content {
+      --home-content-inset: var(--space-1);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .home-entry :global(.definition-heading) {
+      justify-content: center;
+    }
+  }
+
+</style>

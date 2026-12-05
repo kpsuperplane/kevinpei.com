@@ -17,7 +17,6 @@ export const GET: APIRoute = async () => {
   const resume = primaryLinks.find(({ label }) => label === 'Resume');
   const keyPages = [
     linkEntry('Home', '/', 'An introduction to Kevin and the complete list of essays.'),
-    linkEntry('About Me', '/about', "Kevin's background in engineering, his work on display glasses, and his interests outside work."),
   ];
   if (resume) {
     keyPages.push(linkEntry('Résumé', resume.href, "Kevin's professional experience and projects (PDF)."));
@@ -34,9 +33,9 @@ export const GET: APIRoute = async () => {
   const body = [
     `# ${SITE.title}`,
     '',
-    "> Kevin Pei's personal website and essays on product craft, engineering, and life outside work, presented as an album-style collection.",
+    "> Kevin Pei's personal website and essays on product craft, engineering, and life outside work.",
     '',
-    'The About Me page and essays publish their full written text. Audio narration is available on supported pages. Public pages may be indexed and summarized. Use the canonical links below when citing this site, and base biographical summaries on the About Me page and résumé.',
+    'Essays publish their full written text. Audio narration is available on supported pages. Public pages may be indexed and summarized. Use the canonical links below when citing this site, and base biographical summaries on Hello World and the résumé.',
     '',
     '## Key Pages',
     '',

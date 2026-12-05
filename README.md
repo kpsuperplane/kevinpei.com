@@ -47,12 +47,9 @@ and audio files. Raw Whisper transcripts are cached in ignored
 file exists, which keeps hand-tuned timings out of the build pipeline.
 
 ```sh
-bun run transcribe -- src/content/about.m4a
-bun run align -- --post src/content/about.mdx --whisper scripts/whisper-out/about.json --out src/content/about.json --force
+bun run transcribe -- src/content/posts/hello-world.m4a
+bun run align -- hello-world --force
 ```
-
-For root-level content like `about.mdx`, pass `--post`, `--whisper`, and
-`--out` explicitly. The slug shortcut is only for files in `src/content/posts/`.
 
 The align script refuses to overwrite an existing timing file unless `--force`
 is passed, so manually adjusted JSON is protected by default.

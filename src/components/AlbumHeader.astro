@@ -1,18 +1,11 @@
 ---
-import { primaryLinks } from '../utils/navigation';
+import Prose from './Prose.astro';
 
 interface Props {
   title: string;
-  description?: string;
-  playHref: string;
 }
 
-const {
-  title,
-  description,
-  playHref,
-} = Astro.props;
-const resumeLink = primaryLinks.find(link => link.label === 'Resume')!;
+const { title } = Astro.props;
 ---
 
 <section class="album-header" aria-labelledby="album-title" data-page-stage="lead">
@@ -29,38 +22,31 @@ const resumeLink = primaryLinks.find(link => link.label === 'Resume')!;
       <source src="/skiing.mp4" type="video/mp4" />
     </video>
   </div>
-  <div class="album-info">
+  <Prose class="album-info">
     <h1 class="album-title" id="album-title">{title}</h1>
-    {description && <p class="album-description">{description}</p>}
-    <div class="hero-actions">
-      <a class="play-button" href={playHref} aria-label="About Me" data-page-link>
-        <i class="ph-fill ph-play play-icon" aria-hidden="true"></i>
-        <span>About Me</span>
-      </a>
-      <a class="play-button resume-button" href={resumeLink.href} target="_blank" rel="noopener noreferrer">
-        <i class="resume-icon" aria-hidden="true"></i>
-        <span>Resume</span>
-      </a>
-    </div>
-  </div>
+    <slot />
+  </Prose>
 </section>
 
 <style>
   .album-header {
+    --album-art-height: 430px;
+    --album-title-top: 271.4px;
+    --album-title-offset: var(--space-1-5);
     position: relative;
-    min-height: 430px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-block: var(--space-10) var(--space-2);
-    margin-block-end: var(--space-2);
+    padding-block-start: calc(var(--album-title-top) + var(--album-title-offset));
     background: var(--color-feature-surface);
   }
 
-  .album-art-wrap {
+  .album-art-wrap,
+  .album-header::before {
     position: absolute;
-    inset: 0;
-    inset-inline: calc(-1 * var(--page-gutter));
+    inset-block-start: 0;
+    inset-inline: calc(-1 * (var(--page-gutter) + var(--home-content-inset)));
+    block-size: var(--album-art-height);
+  }
+
+  .album-art-wrap {
     display: block;
     z-index: 0;
   }
@@ -75,9 +61,6 @@ const resumeLink = primaryLinks.find(link => link.label === 'Resume')!;
 
   .album-header::before {
     content: '';
-    position: absolute;
-    inset: 0;
-    inset-inline: calc(-1 * var(--page-gutter));
     z-index: 1;
     /* Offset, overlapping fades soften the silhouette without a uniform halo. */
     background:
@@ -125,136 +108,39 @@ const resumeLink = primaryLinks.find(link => link.label === 'Resume')!;
     z-index: 2;
     min-width: 0;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
-    text-align: left;
-    color: var(--color-feature-text);
-    text-shadow: var(--shadow-feature-text);
-    transform: translateY(var(--space-4));
-  }
-
-  .album-label {
-    font-size: var(--text-base);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wider);
-    color: color-mix(in srgb, var(--color-feature-text) 72%, transparent);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--home-intro-gap) - var(--album-title-offset));
   }
 
   .album-title {
-    font-size: var(--text-7xl);
+    justify-self: start;
+    font-size: var(--text-5xl);
     line-height: var(--leading-display);
     color: var(--color-feature-text);
+    text-shadow: var(--shadow-feature-text);
   }
 
-  .album-description {
-    width: 100%;
-    max-width: none;
-    font-size: var(--text-md);
-    line-height: var(--leading-normal);
-    color: color-mix(in srgb, var(--color-feature-text) 80%, transparent);
-    text-wrap: pretty;
+  .album-info > :global(:last-child) {
+    margin-block-end: 0;
   }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-block-start: var(--space-1);
-  }
-
-  .resume-icon {
-    width: 1em;
-    height: 1em;
-    flex-shrink: 0;
-    font-size: var(--text-lg);
-    background: currentColor;
-    mask: url('/resume-cv.svg') center / contain no-repeat;
-  }
-
-  .play-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    min-height: var(--control-size-sm);
-    padding: 0 var(--space-6);
-    border-radius: var(--radius-pill);
-    background: var(--color-feature-text);
-    color: var(--color-on-strong);
-    font-size: var(--text-md);
-    font-weight: 700;
-    text-shadow: none;
-    box-shadow: var(--shadow-feature-action);
-    transition:
-      transform var(--duration-base) var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out);
-  }
-
-  .play-icon {
-    font-size: var(--text-lg);
-    flex-shrink: 0;
-  }
-
-  .play-button:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-feature-action-hover);
-  }
-
-  .resume-button {
-    background: transparent;
-    color: var(--color-feature-text);
-    font-weight: 600;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-feature-text) 30%, transparent);
-    transition: box-shadow var(--duration-base) var(--ease-out);
-  }
-
-  .resume-button:hover {
-    transform: none;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-feature-text) 50%, transparent);
-  }
-
 
   @media (min-width: 481px) and (max-width: 768px) {
-    .album-header {
-      padding-block-start: var(--space-8);
+    .album-info > .album-title {
+      margin-inline-start: calc(-1 * var(--home-content-inset));
     }
   }
 
   @media (max-width: 480px) {
     .album-header {
-      min-height: 390px;
-      padding-block-start: var(--space-8);
-    }
-
-    .album-info {
-      gap: var(--space-2);
-      text-align: center;
-      align-items: center;
-    }
-
-    .hero-actions {
-      justify-content: center;
+      --album-art-height: 390px;
+      --album-title-top: 239.2px;
     }
 
     .album-title {
-      font-size: var(--text-5xl);
-    }
-
-    .album-description {
-      font-size: var(--text-base);
-      font-weight: 500;
-      line-height: var(--leading-normal);
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .play-button {
-      min-height: var(--control-size-sm);
-      padding-inline: var(--space-5);
+      justify-self: center;
+      font-size: var(--text-4xl);
+      text-align: center;
     }
   }
 </style>

@@ -10,10 +10,10 @@ Usage:
   python3 scripts/align.py thoughts-on-agent-privacy --force
 
   python3 scripts/align.py \
-    --post src/content/about.mdx \
-    --audio src/content/about.m4a \
-    --whisper scripts/whisper-out/about.json \
-    --out src/content/about.json \
+    --post src/content/posts/hello-world.mdx \
+    --audio src/content/posts/hello-world.m4a \
+    --whisper scripts/whisper-out/hello-world.json \
+    --out src/content/posts/hello-world.json \
     --force
 """
 
@@ -238,7 +238,7 @@ def default_post_path(root: Path, slug: str) -> Path:
 
 def main():
     parser = argparse.ArgumentParser(description='Align rendered lyric units to Whisper timestamps')
-    parser.add_argument('slug', nargs='?', help='Content slug, e.g. about')
+    parser.add_argument('slug', nargs='?', help='Content slug, e.g. hello-world')
     parser.add_argument('--post', help='Path to the source Markdown/MDX file')
     parser.add_argument('--audio', help='Path to the encoded audio file')
     parser.add_argument('--whisper', help='Path to Whisper JSON with word timestamps')
