@@ -111,6 +111,9 @@ const { title, pageTitle, description } = Astro.props;
   .home-entry :global(.definition-emoji) {
     font-size: 1.25em;
     line-height: 1;
+    /* Fade the emoji as a whole so WebKit paints its color glyph with an opaque fill. */
+    -webkit-text-fill-color: currentColor;
+    opacity: var(--font-reveal-opacity, 1);
   }
 
   .home-entry :global(.definition-middot) {
